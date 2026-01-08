@@ -1,0 +1,65 @@
+﻿@* Asigură-te că namespace-ul corespunde cu proiectul tău *@
+@model Coborzan_Tudor_Lab6.Models.MovieRatingData
+
+@{
+    ViewData["Title"] = "Recomandare Film";
+}
+
+<div class="container mt-5">
+    <h2>Sistem de Recomandare Filme</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-controller="Movie" asp-action="Recommend" method="get">
+
+                <div class="form-group mb-3">
+                    <label for="userId" class="control-label font-weight-bold">ID Utilizator (User ID)</label>
+                    <input type="number" step="any" name="userid" class="form-control" placeholder="Introdu ID-ul utilizatorului..." required />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="movieId" class="control-label font-weight-bold">ID Film (Movie ID)</label>
+                    <input type="number" step="any" name="movieid" class="form-control" placeholder="Introdu ID-ul filmului..." required />
+                </div>
+
+                <button type="submit" class="btn btn-primary">Verifică Compatibilitatea</button>
+            </form>
+        </div>
+    </div>
+
+    @if (ViewBag.Score != null)
+    {
+        <hr class="mt-4" />
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        Rezultatul Predicției
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Scor estimat: @ViewBag.Score</h5>
+                        <p class="card-text">
+                            Utilizator: @ViewBag.UserId | Film: @ViewBag.MovieId
+                        </p>
+
+                        @if ((float)ViewBag.Score > 3.5)
+                        {
+                            <div class="alert alert-success" role="alert">
+                                <h4 class="alert-heading">Recomandat! <i class="bi bi-check-circle-fill"></i></h4>
+                                <p>Scorul este mai mare de 3.5. Utilizatorului probabil îi va plăcea acest film.</p>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-warning" role="alert">
+                                <h4 class="alert-heading">Nerecomandat</h4>
+                                <p>Scorul este sub 3.5. Probabil acest film nu este pe gustul utilizatorului.</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
